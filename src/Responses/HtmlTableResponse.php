@@ -416,7 +416,15 @@ class HtmlTableResponse
             'expand_all',
             'show_json',
             'hide_json',
+            'light_theme',
+            'dark_theme',
+            'theme_auto',
+            'theme_change',
+            'toggle_nested',
             'raw_json',
+            'raw_json_payload',
+            'copy_json',
+            'copied',
             'redacted_notice',
         ];
 

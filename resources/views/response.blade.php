@@ -6,121 +6,70 @@
     <meta name="description" content="{{ $ui['page_title'] }}: {{ $status }} {{ $statusText }}">
     <title>{{ $ui['page_title'] }} — {{ $status }} {{ $statusText }}</title>
     <style>
-        :root { color-scheme: light; font: 14px/1.5 system-ui, sans-serif; color: #1e293b; background: #f1f5f9; }
-        * { box-sizing: border-box; }
-        body { margin: 0; padding: 24px; }
-        main { max-width: 1440px; margin: auto; display: grid; gap: 16px; }
-        header, section, #jsonViewer, .response-message { background: #fff; border: 1px solid #dbe3ee; border-radius: 12px; }
-        header { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-        .request, .tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-        .method { padding: 4px 9px; border-radius: 5px; background: #4f46e5; color: white; font-size: 11px; font-weight: 700; }
-        .path { font: 600 14px ui-monospace, monospace; overflow-wrap: anywhere; }
-        .status { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-        .status-success { color: #047857; background: #ecfdf5; }
-        .status-danger { color: #b91c1c; background: #fef2f2; }
-        input, button { padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 7px; background: white; color: inherit; font: inherit; }
-        button { cursor: pointer; }
-        button:hover { background: #f8fafc; }
-        .response-message { padding: 12px 16px; }
-        .security-notice { border-color: #fbbf24; background: #fffbeb; color: #92400e; }
-        section { overflow: hidden; }
-        .section-head { padding: 12px 16px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; gap: 12px; }
-        h2 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
-        .text-danger { color: #b91c1c; }
-        .count { color: #4f46e5; font: 12px ui-monospace, monospace; }
-        .table-responsive { overflow-x: auto; }
-        .data-table { width: 100%; border-collapse: collapse; text-align: left; }
-        html[dir="rtl"] body { text-align: right; }
-        html[dir="rtl"] .path, .data-table, #jsonViewer pre { direction: ltr; text-align: left; }
-        html[dir="rtl"] input { text-align: right; }
-        .data-table th, .data-table td { padding: 9px 12px; border-bottom: 1px solid #e8edf4; vertical-align: top; }
-        .data-table th { background: #f8fafc; color: #64748b; font-size: 11px; text-transform: uppercase; }
-        .data-table tbody tr:hover { background: #f8fafc; }
-        .kv-key { width: 220px; background: #f8fafc; }
-        .col-index { width: 42px; color: #94a3b8; text-align: center; }
-        .val-null { color: #94a3b8; font-style: italic; }
-        .val-num { color: #2563eb; font-family: ui-monospace, monospace; }
-        .val-link { color: #4f46e5; overflow-wrap: anywhere; }
-        .badge { display: inline-block; padding: 1px 7px; border-radius: 5px; font-size: 11px; }
-        .badge-success { color: #047857; background: #ecfdf5; }
-        .badge-danger { color: #b91c1c; background: #fef2f2; }
-        .badge-subtle { color: #475569; background: #f1f5f9; }
-        .badge-list { display: flex; gap: 4px; flex-wrap: wrap; }
-        .val-empty { color: #64748b; }
-        .empty-state, .scalar-data-card { padding: 18px; }
-        .truncation-notice { padding: 8px 12px; color: #92400e; background: #fffbeb; border-top: 1px solid #fde68a; font-size: 12px; }
-        .nested-details { margin: 3px 0; border: 1px solid #e2e8f0; border-radius: 7px; }
-        .nested-summary { padding: 6px 9px; background: #f8fafc; cursor: pointer; }
-        .nested-content { padding: 5px; }
-        #jsonViewer { padding: 14px; }
-        #jsonViewer pre { margin: 10px 0 0; overflow: auto; white-space: pre; }
-        @media (max-width: 640px) { body { padding: 10px; } header { align-items: stretch; } .tools { width: 100%; } input { flex: 1; min-width: 120px; } }
+        :root{--bg-body:#06080f;--bg-card:rgba(17,24,42,0.72);--bg-card-solid:#111a2a;--bg-subtle:rgba(30,41,66,0.55);--bg-hover:rgba(45,58,90,0.5);--bg-glass:rgba(255,255,255,0.03);--border-color:rgba(71,85,120,0.4);--border-subtle:rgba(55,65,90,0.35);--text-main:#c9d1e0;--text-muted:#6b7a96;--text-bright:#edf0f7;--primary:#818cf8;--primary-hover:#6366f1;--primary-glow:rgba(129,140,248,0.15);--success:#34d399;--success-bg:rgba(52,211,153,0.1);--success-border:rgba(52,211,153,0.25);--danger:#f87171;--danger-bg:rgba(248,113,113,0.1);--danger-border:rgba(248,113,113,0.25);--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:18px;--shadow-sm:0 1px 3px rgba(0,0,0,0.2);--shadow-md:0 4px 16px rgba(0,0,0,0.2);--shadow-lg:0 8px 32px rgba(0,0,0,0.25);--font-sans:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Vazirmatn',sans-serif;--font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--transition-fast:0.15s cubic-bezier(0.4,0,0.2,1);--transition-normal:0.25s cubic-bezier(0.4,0,0.2,1)}@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg-body:#f5f7fb;--bg-card:rgba(255,255,255,0.82);--bg-card-solid:#ffffff;--bg-subtle:rgba(241,245,249,0.7);--bg-hover:rgba(226,232,240,0.55);--bg-glass:rgba(255,255,255,0.5);--border-color:rgba(203,213,225,0.6);--border-subtle:rgba(226,232,240,0.55);--text-main:#475569;--text-muted:#94a3b8;--text-bright:#0f172a;--primary:#6366f1;--primary-hover:#4f46e5;--primary-glow:rgba(99,102,241,0.12);--success:#059669;--success-bg:rgba(5,150,105,0.08);--success-border:rgba(5,150,105,0.2);--danger:#dc2626;--danger-bg:rgba(220,38,38,0.08);--danger-border:rgba(220,38,38,0.2);--shadow-sm:0 1px 3px rgba(0,0,0,0.06);--shadow-md:0 4px 16px rgba(0,0,0,0.06);--shadow-lg:0 8px 32px rgba(0,0,0,0.08)}}[data-theme="light"]{--bg-body:#f5f7fb;--bg-card:rgba(255,255,255,0.82);--bg-card-solid:#ffffff;--bg-subtle:rgba(241,245,249,0.7);--bg-hover:rgba(226,232,240,0.55);--bg-glass:rgba(255,255,255,0.5);--border-color:rgba(203,213,225,0.6);--border-subtle:rgba(226,232,240,0.55);--text-main:#475569;--text-muted:#94a3b8;--text-bright:#0f172a;--primary:#6366f1;--primary-hover:#4f46e5;--primary-glow:rgba(99,102,241,0.12);--success:#059669;--success-bg:rgba(5,150,105,0.08);--success-border:rgba(5,150,105,0.2);--danger:#dc2626;--danger-bg:rgba(220,38,38,0.08);--danger-border:rgba(220,38,38,0.2);--shadow-sm:0 1px 3px rgba(0,0,0,0.06);--shadow-md:0 4px 16px rgba(0,0,0,0.06);--shadow-lg:0 8px 32px rgba(0,0,0,0.08)}[data-theme="dark"]{--bg-body:#06080f;--bg-card:rgba(17,24,42,0.72);--bg-card-solid:#111a2a;--bg-subtle:rgba(30,41,66,0.55);--bg-hover:rgba(45,58,90,0.5);--bg-glass:rgba(255,255,255,0.03);--border-color:rgba(71,85,120,0.4);--border-subtle:rgba(55,65,90,0.35);--text-main:#c9d1e0;--text-muted:#6b7a96;--text-bright:#edf0f7;--primary:#818cf8;--primary-hover:#6366f1;--primary-glow:rgba(129,140,248,0.15);--success:#34d399;--success-bg:rgba(52,211,153,0.1);--success-border:rgba(52,211,153,0.25);--danger:#f87171;--danger-bg:rgba(248,113,113,0.1);--danger-border:rgba(248,113,113,0.25);--shadow-sm:0 1px 3px rgba(0,0,0,0.2);--shadow-md:0 4px 16px rgba(0,0,0,0.2);--shadow-lg:0 8px 32px rgba(0,0,0,0.25)}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}body{background:var(--bg-body);color:var(--text-main);font-family:var(--font-sans);font-size:0.875rem;line-height:1.6;padding:20px;direction:ltr;transition:background var(--transition-normal),color var(--transition-normal);min-height:100vh}.container{max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:20px}.header-bar{background:var(--bg-card);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--border-color);border-radius:var(--radius-xl);padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;box-shadow:var(--shadow-md);position:sticky;top:12px;z-index:100}.header-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.method-badge{background:linear-gradient(135deg,var(--primary),var(--primary-hover));color:#fff;padding:5px 12px;border-radius:var(--radius-sm);font-size:0.6875rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;box-shadow:0 2px 8px var(--primary-glow)}.endpoint-path{font-size:0.9375rem;font-weight:600;color:var(--text-bright);font-family:var(--font-mono);letter-spacing:-0.01em}.status-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:9999px;font-size:0.75rem;font-weight:600;letter-spacing:0.04em}.status-badge::before{content:'';width:7px;height:7px;border-radius:50%;flex-shrink:0}.status-badge.status-success{background:var(--success-bg);color:var(--success);border:1px solid var(--success-border)}.status-badge.status-success::before{background:var(--success);box-shadow:0 0 6px var(--success)}.status-badge.status-danger{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger-border)}.status-badge.status-danger::before{background:var(--danger);box-shadow:0 0 6px var(--danger)}.header-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.filter-input{background:var(--bg-subtle);border:1px solid var(--border-color);color:var(--text-main);padding:7px 14px 7px 36px;border-radius:var(--radius-md);font-family:var(--font-sans);font-size:0.8125rem;outline:none;transition:border-color var(--transition-fast),box-shadow var(--transition-fast);min-width:200px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7a96' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center;background-size:14px}.filter-input::placeholder{color:var(--text-muted)}.filter-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-glow)}.btn-tool{display:inline-flex;align-items:center;gap:6px;background:var(--bg-subtle);border:1px solid var(--border-color);color:var(--text-muted);padding:7px 14px;border-radius:var(--radius-md);font-family:var(--font-sans);font-size:0.8125rem;font-weight:500;cursor:pointer;transition:all var(--transition-fast);user-select:none;white-space:nowrap}.btn-tool:hover{background:var(--bg-hover);border-color:var(--primary);color:var(--text-bright)}.btn-tool:active{transform:scale(0.97)}.btn-tool svg{width:14px;height:14px;flex-shrink:0}.response-message{padding:14px 20px;border-radius:var(--radius-lg);font-size:0.875rem;font-weight:500;display:flex;align-items:center;gap:10px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.response-message::before{font-size:1.125rem;flex-shrink:0}.msg-success{background:var(--success-bg);color:var(--success);border:1px solid var(--success-border)}.msg-success::before{content:'✓'}.msg-danger{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger-border)}.msg-danger::before{content:'✕'}.section-block{background:var(--bg-card);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--border-color);border-radius:var(--radius-xl);padding:0;overflow:hidden;box-shadow:var(--shadow-md);animation:sectionReveal 0.4s var(--transition-normal) backwards}@keyframes sectionReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.section-block:nth-child(2){animation-delay:0.05s}.section-block:nth-child(3){animation-delay:0.1s}.section-block:nth-child(4){animation-delay:0.15s}.section-header{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--border-subtle);background:var(--bg-glass)}.section-title{font-size:0.8125rem;font-weight:600;color:var(--text-bright);text-transform:uppercase;letter-spacing:0.06em}.text-danger{color:var(--danger) !important}.count-badge{background:var(--primary-glow);color:var(--primary);padding:3px 10px;border-radius:9999px;font-size:0.6875rem;font-weight:600;font-family:var(--font-mono)}.section-content{padding:4px}.table-responsive{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.data-table{width:100%;border-collapse:collapse;font-size:0.8125rem;text-align:left}.data-table th{background:var(--bg-subtle);color:var(--text-muted);font-weight:600;text-transform:uppercase;font-size:0.6875rem;letter-spacing:0.06em;padding:10px 16px;border-bottom:1px solid var(--border-color);white-space:nowrap;position:sticky;top:0;z-index:2}.data-table td{padding:10px 16px;border-bottom:1px solid var(--border-subtle);color:var(--text-main);vertical-align:middle;transition:background var(--transition-fast)}.data-table tbody tr:last-child td{border-bottom:none}.data-table tbody tr{transition:background var(--transition-fast)}.data-table tbody tr:hover{background:var(--bg-hover)}.col-index{width:44px;color:var(--text-muted);text-align:center;font-family:var(--font-mono);font-size:0.6875rem;opacity:0.7}.kv-table td.kv-key{background:var(--bg-subtle);color:var(--text-bright);font-size:0.8125rem;font-weight:500;white-space:nowrap;width:220px;border-right:1px solid var(--border-subtle)}.val-null{color:var(--text-muted);font-style:italic;font-family:var(--font-mono);font-size:0.75rem;opacity:0.7}.val-num{font-family:var(--font-mono);color:#60a5fa;font-weight:500}.val-link{color:var(--primary);text-decoration:none;word-break:break-all;border-bottom:1px dashed currentColor;transition:color var(--transition-fast),border-color var(--transition-fast)}.val-link:hover{color:var(--primary-hover)}.val-empty{color:var(--text-muted);font-family:var(--font-mono);font-size:0.75rem}.badge{display:inline-block;padding:2px 8px;border-radius:var(--radius-sm);font-size:0.6875rem;font-weight:600;line-height:1.5;letter-spacing:0.02em}.badge-success{background:var(--success-bg);color:var(--success);border:1px solid var(--success-border)}.badge-danger{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger-border)}.badge-subtle{background:var(--bg-subtle);color:var(--text-main);border:1px solid var(--border-subtle)}.badge-list{display:flex;flex-wrap:wrap;gap:5px}.empty-state{padding:40px 20px;text-align:center;color:var(--text-muted);font-size:0.8125rem;font-style:italic}.scalar-data-card{padding:16px 20px;background:var(--bg-subtle);border-radius:var(--radius-md);font-size:0.9375rem}.nested-details{margin:4px 0;border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:var(--bg-card-solid);overflow:hidden;transition:border-color var(--transition-fast)}.nested-details:hover{border-color:var(--border-color)}.nested-summary{padding:8px 14px;cursor:pointer;font-size:0.75rem;font-weight:600;color:var(--text-muted);user-select:none;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg-subtle);transition:background var(--transition-fast),color var(--transition-fast);list-style:none}.nested-summary::-webkit-details-marker{display:none}.nested-summary::before{content:'▸';font-size:0.625rem;transition:transform var(--transition-fast);flex-shrink:0;opacity:0.6}.nested-details[open]>.nested-summary::before{transform:rotate(90deg)}.nested-summary:hover{background:var(--bg-hover);color:var(--text-bright)}.nested-details[open]>.nested-summary{border-bottom:1px solid var(--border-subtle)}.nested-content{padding:6px}.json-viewer-container{display:none;background:var(--bg-card);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--border-color);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-md);animation:sectionReveal 0.3s var(--transition-normal) backwards}.json-viewer-header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--border-subtle);background:var(--bg-glass)}.json-viewer-label{font-size:0.6875rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em}.json-viewer-body{padding:20px;overflow-x:auto;-webkit-overflow-scrolling:touch}.json-viewer-body pre{font-family:var(--font-mono);font-size:0.75rem;color:var(--primary);line-height:1.6;white-space:pre;margin:0}.copy-toast{position:fixed;bottom:24px;right:24px;background:var(--bg-card-solid);border:1px solid var(--border-color);color:var(--success);padding:10px 18px;border-radius:var(--radius-md);font-size:0.8125rem;font-weight:500;box-shadow:var(--shadow-lg);z-index:1000;opacity:0;transform:translateY(12px);transition:opacity var(--transition-normal),transform var(--transition-normal);pointer-events:none}.copy-toast.visible{opacity:1;transform:translateY(0)}@media (max-width:768px){body{padding:12px}.header-bar{padding:12px 16px;border-radius:var(--radius-lg);position:static;flex-direction:column;align-items:stretch}.header-left{justify-content:flex-start}.header-tools{flex-wrap:wrap;gap:6px}.filter-input{min-width:0;width:100%}.section-header{padding:12px 16px}.section-content{padding:2px}.data-table th,.data-table td{padding:8px 12px}.kv-table td.kv-key{width:auto;min-width:120px}}@media (max-width:480px){.endpoint-path{font-size:0.8125rem;word-break:break-all}.btn-tool span{display:none}.btn-tool{padding:7px 10px}}::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border-color);border-radius:3px}::-webkit-scrollbar-thumb:hover{background:var(--text-muted)}html[dir=rtl] body{direction:rtl}html[dir=rtl] .endpoint-path{direction:ltr;unicode-bidi:isolate}html[dir=rtl] .data-table{direction:ltr}html[dir=rtl] .json-viewer-body,html[dir=rtl] .json-viewer-body pre{direction:ltr;text-align:left}.security-notice{background:var(--primary-glow);color:var(--text-main);border:1px solid var(--border-color)}.security-notice:before{content:"ⓘ";color:var(--primary)}.copy-button{padding:4px 10px;font-size:.75rem}.copy-button svg{width:12px;height:12px}
     </style>
 </head>
 <body>
-<main>
-    <header>
-        <div class="request">
-            <span class="method">{{ $reqMethod }}</span>
-            <span class="path">{{ $reqPath }}</span>
-            <span class="status {{ $statusClass }}">{{ $status }} {{ $statusText }}</span>
-        </div>
-        <div class="tools">
-            <input id="tableFilter" type="search" placeholder="{{ $ui['filter_placeholder'] }}" aria-label="{{ $ui['filter_aria_label'] }}">
-            <button id="collapseToggle" type="button">{{ $ui['collapse_all'] }}</button>
-            <button id="jsonToggle" type="button">{{ $ui['show_json'] }}</button>
-        </div>
-    </header>
-
-    @if(!empty($message))
-        <div class="response-message">{{ $message }}</div>
-    @endif
-
-    @if($hasRedactions)
-        <div class="response-message security-notice" role="status">{{ $ui['redacted_notice'] }}</div>
-    @endif
-
-    @foreach($sections as $section)
-        <section>
-            <div class="section-head">
-                <h2 class="{{ $section['titleClass'] ?? '' }}">{{ $section['title'] }}</h2>
-                @if(!empty($section['badge']))<span class="count">{{ $section['badge'] }}</span>@endif
+    <div class="container">
+        <header class="header-bar" id="headerBar">
+            <div class="header-left">
+                <span class="method-badge">{{ $reqMethod }}</span>
+                <span class="endpoint-path">{{ $reqPath }}</span>
+                <span class="status-badge {{ $statusClass }}">{{ $status }} {{ $statusText }}</span>
             </div>
-            <div class="section-content">{!! $section['content'] !!}</div>
-        </section>
-    @endforeach
+            <div class="header-tools">
+                <input type="text" id="tableFilter" class="filter-input" placeholder="{{ $ui['filter_placeholder'] }}" autocomplete="off" spellcheck="false" aria-label="{{ $ui['filter_aria_label'] }}">
+                <button class="btn-tool" id="nestedToggleBtn" type="button" title="{{ $ui['toggle_nested'] }}" aria-label="{{ $ui['toggle_nested'] }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    <span class="tool-label">{{ $ui['collapse_all'] }}</span>
+                </button>
+                <button class="btn-tool" id="themeBtn" type="button" title="{{ $ui['theme_change'] }}" aria-label="{{ $ui['theme_change'] }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    <span class="tool-label">{{ $ui['theme_auto'] }}</span>
+                </button>
+                <button class="btn-tool" id="jsonToggle" type="button" title="{{ $ui['show_json'] }}" aria-label="{{ $ui['show_json'] }}" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+                    <span>JSON</span>
+                </button>
+            </div>
+        </header>
 
-    <section id="jsonViewer" hidden>
-        <h2>{{ $ui['raw_json'] }}</h2>
-        <pre><code>{{ $jsonRaw }}</code></pre>
-    </section>
-</main>
-<script>
-(() => {
-    const labels = @json($ui);
-    const filter = document.getElementById('tableFilter');
-    filter.addEventListener('input', () => {
-        const query = filter.value.trim().toLocaleLowerCase();
-        document.querySelectorAll('.data-table tbody tr').forEach(row => {
-            row.hidden = !row.innerText.toLocaleLowerCase().includes(query);
-        });
-    });
+        @if(!empty($message))
+            <div class="response-message {{ $isSuccess ? 'msg-success' : 'msg-danger' }}">{{ $message }}</div>
+        @endif
 
-    const nested = [...document.querySelectorAll('.nested-details')];
-    const collapse = document.getElementById('collapseToggle');
-    collapse.addEventListener('click', () => {
-        const open = nested.some(item => !item.open);
-        nested.forEach(item => { item.open = open; });
-        collapse.textContent = open ? labels.collapse_all : labels.expand_all;
-    });
+        @if($hasRedactions)
+            <div class="response-message security-notice" role="status">{{ $ui['redacted_notice'] }}</div>
+        @endif
 
-    const json = document.getElementById('jsonViewer');
-    const jsonToggle = document.getElementById('jsonToggle');
-    jsonToggle.addEventListener('click', () => {
-        json.hidden = !json.hidden;
-        jsonToggle.textContent = json.hidden ? labels.show_json : labels.hide_json;
-    });
-})();
-</script>
+        @foreach($sections as $section)
+            <section class="section-block">
+                <div class="section-header">
+                    <h2 class="section-title {{ $section['titleClass'] ?? '' }}">{{ $section['title'] }}</h2>
+                    @if(!empty($section['badge']))
+                        <span class="count-badge">{{ $section['badge'] }}</span>
+                    @endif
+                </div>
+                <div class="section-content">{!! $section['content'] !!}</div>
+            </section>
+        @endforeach
+
+        <div id="jsonViewer" class="json-viewer-container" aria-hidden="true">
+            <div class="json-viewer-header">
+                <span class="json-viewer-label">{{ $ui['raw_json_payload'] }}</span>
+                <button class="btn-tool copy-button" id="copyJsonButton" type="button" title="{{ $ui['copy_json'] }}" aria-label="{{ $ui['copy_json'] }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span>{{ $ui['copy_json'] }}</span>
+                </button>
+            </div>
+            <div class="json-viewer-body"><pre><code id="jsonContent">{{ $jsonRaw }}</code></pre></div>
+        </div>
+    </div>
+
+    <div class="copy-toast" id="copyToast" role="status" aria-live="polite">{{ $ui['copied'] }}</div>
+
+    <script>
+        const labels=@json($ui);function getSystemTheme(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}function getSavedTheme(){try{return localStorage.getItem('api_response_viewer_theme')||'system'}catch(e){return'system'}}function applyTheme(mode){const button=document.getElementById('themeBtn'),label=button&&button.querySelector('.tool-label');if(mode==='system'){document.documentElement.removeAttribute('data-theme');const current=getSystemTheme();if(label)label.textContent=labels.theme_auto+' ('+(current==='dark'?labels.dark_theme:labels.light_theme)+')'}else{document.documentElement.setAttribute('data-theme',mode);if(label)label.textContent=mode==='dark'?labels.dark_theme:labels.light_theme}}function cycleTheme(){const current=getSavedTheme(),next=current==='system'?'dark':current==='dark'?'light':'system';try{localStorage.setItem('api_response_viewer_theme',next)}catch(e){}applyTheme(next)}if(window.matchMedia){const scheme=window.matchMedia('(prefers-color-scheme: dark)'),updateTheme=()=>{if(getSavedTheme()==='system')applyTheme('system')};if(scheme.addEventListener)scheme.addEventListener('change',updateTheme);else if(scheme.addListener)scheme.addListener(updateTheme)}applyTheme(getSavedTheme());let allNestedCollapsed=false;function toggleAllNested(){allNestedCollapsed=!allNestedCollapsed;document.querySelectorAll('.nested-details').forEach(details=>{details.open=!allNestedCollapsed});const button=document.getElementById('nestedToggleBtn'),label=button&&button.querySelector('.tool-label'),icon=button&&button.querySelector('svg');if(label)label.textContent=allNestedCollapsed?labels.expand_all:labels.collapse_all;if(icon)icon.style.transform=allNestedCollapsed?'rotate(-90deg)':''}function toggleJson(){const viewer=document.getElementById('jsonViewer'),button=document.getElementById('jsonToggle'),visible=viewer.style.display!=='block';viewer.style.display=visible?'block':'none';viewer.setAttribute('aria-hidden',String(!visible));button.setAttribute('aria-expanded',String(visible));button.setAttribute('aria-label',visible?labels.hide_json:labels.show_json);button.title=visible?labels.hide_json:labels.show_json;if(visible)viewer.scrollIntoView({behavior:'smooth',block:'start'})}function copyJson(){const text=document.getElementById('jsonContent').innerText,toast=document.getElementById('copyToast'),showToast=()=>{toast.classList.add('visible');window.setTimeout(()=>toast.classList.remove('visible'),2000)},fallbackCopy=()=>{const area=document.createElement('textarea');area.value=text;area.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.appendChild(area);area.select();try{document.execCommand('copy');showToast()}catch(e){}document.body.removeChild(area)};if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function')navigator.clipboard.writeText(text).then(showToast).catch(fallbackCopy);else fallbackCopy()}function filterTables(){const filter=document.getElementById('tableFilter').value.toLocaleLowerCase();document.querySelectorAll('.data-table tbody').forEach(tbody=>tbody.querySelectorAll('tr').forEach(row=>{row.style.display=row.innerText.toLocaleLowerCase().includes(filter)?'':'none'}))}document.getElementById('tableFilter').addEventListener('input',filterTables);document.getElementById('nestedToggleBtn').addEventListener('click',toggleAllNested);document.getElementById('themeBtn').addEventListener('click',cycleTheme);document.getElementById('jsonToggle').addEventListener('click',toggleJson);document.getElementById('copyJsonButton').addEventListener('click',copyJson);
+    </script>
 </body>
 </html>

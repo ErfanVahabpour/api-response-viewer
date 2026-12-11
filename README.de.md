@@ -39,7 +39,7 @@ Das Paket wird aktiv entwickelt und hat noch keine stabile Erstveröffentlichung
 
 - Liefert JSON, wenn die Anfrage JSON bevorzugt; andernfalls wird eine gut lesbare HTML-Antwort für Browser gerendert.
 - Stellt Antwortdaten, Fehler, Metadaten, verschachtelte Objekte und einfache Werte dar.
-- Bietet Zeilenfilter, native aufklappbare Bereiche und eine Ansicht des Roh-JSON.
+- Bietet Zeilenfilter, einklappbare verschachtelte Bereiche, das Kopieren von Roh-JSON und automatische, helle sowie dunkle Designs.
 - Blendet konfigurierbare vertrauliche Felder in Tabellen und Roh-JSON aus.
 - Begrenzt angezeigte Zeilen und die Verschachtelungstiefe und weist auf ausgeblendete Inhalte hin.
 - Registriert den Laravel Service Provider automatisch über Composer Package Discovery.
@@ -98,6 +98,54 @@ class ShowUserController extends Controller
 ```
 
 Bei `Accept: application/json` erhält der Client den üblichen JSON-Umschlag. Browser erhalten die HTML-Ansicht mit denselben Antwortdaten.
+
+### Erfolgreiche Listenantwort
+
+Geben Sie eine Benutzerseite mit Pagination-Metadaten zurück:
+
+```php
+return $this->jsonResponse(
+    data: [
+        [
+            'id' => 'USR-1042',
+            'name' => 'Amara Hassan',
+            'email' => 'amara.hassan@example.test',
+            'department' => 'Product',
+            'status' => ['id' => 'active', 'name' => 'Active'],
+        ],
+        [
+            'id' => 'USR-1038',
+            'name' => 'Daniel Meyer',
+            'email' => 'daniel.meyer@example.test',
+            'department' => 'Finance',
+            'status' => ['id' => 'active', 'name' => 'Active'],
+        ],
+    ],
+    message: 'Users loaded successfully',
+    meta: ['current_page' => 1, 'last_page' => 3, 'per_page' => 2, 'total' => 5],
+);
+```
+
+Mit `Accept: text/html` zeigt der Browser die Zeilen, verschachtelte Statusobjekte und Pagination-Metadaten an:
+
+![Erfolgreiche paginierte API-Antwort in der deutschen HTML-Ansicht](docs/images/success-de.png)
+
+### Validierungsfehler
+
+Verwenden Sie `failedJsonResponse()` für einen Validierungsfehler. HTTP-Status und Feldfehler erscheinen in der HTML-Ansicht; JSON-Clients erhalten weiterhin JSON:
+
+```php
+return $this->failedJsonResponse(
+    message: 'The submitted form has errors.',
+    errors: [
+        'email' => ['The email address is already associated with another account.'],
+        'name' => ['The name field is required.'],
+    ],
+    status: 422,
+);
+```
+
+![Validierungsfehler mit HTTP 422 in der deutschen HTML-Ansicht](docs/images/error-de.png)
 
 ## Antwort-Helper
 

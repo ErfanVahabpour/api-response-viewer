@@ -39,7 +39,7 @@ This package is in active development and has not reached its first stable relea
 
 - Returns JSON when the request prefers JSON; otherwise renders a browser-friendly HTML response.
 - Displays response data, errors, metadata, nested objects, and scalar values.
-- Includes row filtering, native collapsible sections, and a raw JSON view.
+- Includes row filtering, collapsible nested sections, raw JSON copying, and an automatic/light/dark theme selector.
 - Redacts configurable secret fields in both the tables and raw JSON view.
 - Limits rendered rows and nesting depth, with a notice when content is hidden.
 - Registers its Laravel service provider through Composer package discovery.
@@ -98,6 +98,54 @@ class ShowUserController extends Controller
 ```
 
 A request with `Accept: application/json` receives the usual JSON envelope. A browser request receives the HTML view with the same response data.
+
+### Successful list response
+
+Return a page of users with pagination metadata:
+
+```php
+return $this->jsonResponse(
+    data: [
+        [
+            'id' => 'USR-1042',
+            'name' => 'Amara Hassan',
+            'email' => 'amara.hassan@example.test',
+            'department' => 'Product',
+            'status' => ['id' => 'active', 'name' => 'Active'],
+        ],
+        [
+            'id' => 'USR-1038',
+            'name' => 'Daniel Meyer',
+            'email' => 'daniel.meyer@example.test',
+            'department' => 'Finance',
+            'status' => ['id' => 'active', 'name' => 'Active'],
+        ],
+    ],
+    message: 'Users loaded successfully',
+    meta: ['current_page' => 1, 'last_page' => 3, 'per_page' => 2, 'total' => 5],
+);
+```
+
+With `Accept: text/html`, the browser displays the rows, nested status objects, and pagination metadata:
+
+![Successful paginated API response in the English HTML viewer](docs/images/success-en.png)
+
+### Validation error
+
+Use `failedJsonResponse()` for a validation failure. The HTTP status and field errors appear in the HTML response while JSON clients continue to receive JSON:
+
+```php
+return $this->failedJsonResponse(
+    message: 'The submitted form has errors.',
+    errors: [
+        'email' => ['The email address is already associated with another account.'],
+        'name' => ['The name field is required.'],
+    ],
+    status: 422,
+);
+```
+
+![Validation error response with HTTP 422 in the English HTML viewer](docs/images/error-en.png)
 
 ## Response helpers
 

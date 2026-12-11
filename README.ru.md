@@ -39,7 +39,7 @@
 
 - Возвращает JSON, если запрос предпочитает JSON; в остальных случаях формирует удобный HTML-ответ для браузера.
 - Показывает данные ответа, ошибки, метаданные, вложенные объекты и простые значения.
-- Поддерживает фильтрацию строк, встроенные сворачиваемые секции и просмотр исходного JSON.
+- Поддерживает фильтрацию строк, сворачиваемые вложенные секции, копирование исходного JSON и автоматическую, светлую и тёмную темы.
 - Скрывает настраиваемые секретные поля и в таблицах, и в исходном JSON.
 - Ограничивает число отображаемых строк и глубину вложенности с уведомлением о скрытых данных.
 - Автоматически регистрирует Laravel Service Provider через Composer Package Discovery.
@@ -98,6 +98,54 @@ class ShowUserController extends Controller
 ```
 
 При `Accept: application/json` клиент получает стандартный JSON-конверт. Браузер получает HTML-представление с теми же данными ответа.
+
+### Успешный ответ со списком
+
+Верните страницу пользователей с метаданными пагинации:
+
+```php
+return $this->jsonResponse(
+    data: [
+        [
+            'id' => 'USR-1042',
+            'name' => 'Amara Hassan',
+            'email' => 'amara.hassan@example.test',
+            'department' => 'Product',
+            'status' => ['id' => 'active', 'name' => 'Active'],
+        ],
+        [
+            'id' => 'USR-1038',
+            'name' => 'Daniel Meyer',
+            'email' => 'daniel.meyer@example.test',
+            'department' => 'Finance',
+            'status' => ['id' => 'active', 'name' => 'Active'],
+        ],
+    ],
+    message: 'Users loaded successfully',
+    meta: ['current_page' => 1, 'last_page' => 3, 'per_page' => 2, 'total' => 5],
+);
+```
+
+С заголовком `Accept: text/html` браузер показывает строки, вложенные статусы и метаданные пагинации:
+
+![Успешный ответ с пагинацией в русской HTML-версии](docs/images/success-ru.png)
+
+### Ошибка валидации
+
+Используйте `failedJsonResponse()` при ошибке валидации. HTTP-статус и ошибки полей отображаются в HTML, а JSON-клиенты по-прежнему получают JSON:
+
+```php
+return $this->failedJsonResponse(
+    message: 'The submitted form has errors.',
+    errors: [
+        'email' => ['The email address is already associated with another account.'],
+        'name' => ['The name field is required.'],
+    ],
+    status: 422,
+);
+```
+
+![Ошибка валидации с HTTP 422 в русской HTML-версии](docs/images/error-ru.png)
 
 ## Методы ответа
 

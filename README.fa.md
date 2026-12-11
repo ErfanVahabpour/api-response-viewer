@@ -41,7 +41,7 @@
 
 - در صورت ترجیح JSON در درخواست، پاسخ JSON می‌دهد؛ در غیر این صورت پاسخ را به‌شکل HTML خوانا برای مرورگر نمایش می‌دهد.
 - داده‌ها، خطاها، metadata، آبجکت‌های تو‌در‌تو و مقادیر ساده را نمایش می‌دهد.
-- فیلتر ردیف‌ها، بخش‌های تاشوی بومی مرورگر و نمای JSON خام دارد.
+- فیلتر ردیف‌ها، بخش‌های تاشوی تو‌در‌تو، کپی JSON خام و انتخاب پوستهٔ خودکار، روشن یا تیره را فراهم می‌کند.
 - فیلدهای حساس را با تنظیمات دلخواه در جدول و JSON خام مخفی می‌کند.
 - تعداد ردیف‌ها و عمق داده‌های تو در تو را محدود می‌کند و هنگام مخفی‌شدن داده پیام می‌دهد.
 - Service Provider را از طریق Package Discovery لاراول به‌صورت خودکار ثبت می‌کند.
@@ -100,6 +100,54 @@ class ShowUserController extends Controller
 ```
 
 درخواست دارای `Accept: application/json` همان envelope استاندارد JSON را می‌گیرد. درخواست مرورگر نمای HTML را با همان داده‌های پاسخ دریافت می‌کند.
+
+### نمونهٔ پاسخ موفق برای فهرست
+
+یک صفحه از کاربران را همراه با metadata صفحه‌بندی برگردانید:
+
+```php
+return $this->jsonResponse(
+    data: [
+        [
+            'id' => 'USR-1042',
+            'name' => 'Amara Hassan',
+            'email' => 'amara.hassan@example.test',
+            'department' => 'Product',
+            'status' => ['id' => 'active', 'name' => 'Active'],
+        ],
+        [
+            'id' => 'USR-1038',
+            'name' => 'Daniel Meyer',
+            'email' => 'daniel.meyer@example.test',
+            'department' => 'Finance',
+            'status' => ['id' => 'active', 'name' => 'Active'],
+        ],
+    ],
+    message: 'Users loaded successfully',
+    meta: ['current_page' => 1, 'last_page' => 3, 'per_page' => 2, 'total' => 5],
+);
+```
+
+با هدر `Accept: text/html`، مرورگر ردیف‌ها، وضعیت تو‌در‌تو و metadata صفحه‌بندی را نمایش می‌دهد:
+
+![پاسخ موفق صفحه‌بندی‌شده در نمایشگر HTML فارسی](docs/images/success-fa.png)
+
+### نمونهٔ خطای اعتبارسنجی
+
+برای خطای اعتبارسنجی از `failedJsonResponse()` استفاده کنید. وضعیت HTTP و خطاهای فیلد در نمای HTML نمایش داده می‌شوند و کلاینت‌های JSON همچنان JSON دریافت می‌کنند:
+
+```php
+return $this->failedJsonResponse(
+    message: 'The submitted form has errors.',
+    errors: [
+        'email' => ['The email address is already associated with another account.'],
+        'name' => ['The name field is required.'],
+    ],
+    status: 422,
+);
+```
+
+![پاسخ خطای اعتبارسنجی با وضعیت HTTP 422 در نمایشگر HTML فارسی](docs/images/error-fa.png)
 
 ## متدهای پاسخ
 

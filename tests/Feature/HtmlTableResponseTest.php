@@ -32,10 +32,12 @@ class HtmlTableResponseTest extends TestCase
         $this->assertStringContainsString('Engineering', $content);
         $this->assertStringContainsString('Metadata', $content);
         $this->assertStringContainsString('nested-details', $content);
-        $this->assertStringContainsString('Raw JSON', $content);
+        $this->assertStringContainsString('Raw JSON payload', $content);
         $this->assertStringContainsString('id="tableFilter"', $content);
-        $this->assertStringContainsString('id="collapseToggle"', $content);
+        $this->assertStringContainsString('id="nestedToggleBtn"', $content);
+        $this->assertStringContainsString('id="themeBtn"', $content);
         $this->assertStringContainsString('id="jsonToggle"', $content);
+        $this->assertStringContainsString('id="copyJsonButton"', $content);
         $this->assertStringNotContainsString('fonts.googleapis.com', $content);
     }
 
@@ -152,7 +154,7 @@ class HtmlTableResponseTest extends TestCase
                 ['name' => 'ROW-THREE', 'password' => 'still-redacted'],
             ],
         ], request: $request)->getContent();
-        $tableOutput = substr($content, 0, (int) strpos($content, '<section id="jsonViewer"'));
+        $tableOutput = substr($content, 0, (int) strpos($content, '<div id="jsonViewer"'));
 
         $this->assertStringContainsString('Showing 2 of 3 rows', $tableOutput);
         $this->assertStringContainsString('ROW-ONE', $tableOutput);
@@ -177,7 +179,7 @@ class HtmlTableResponseTest extends TestCase
                 'omitted_field' => 'FIELD-HIDDEN',
             ],
         ], request: $request)->getContent();
-        $tableOutput = substr($content, 0, (int) strpos($content, '<section id="jsonViewer"'));
+        $tableOutput = substr($content, 0, (int) strpos($content, '<div id="jsonViewer"'));
 
         $this->assertStringContainsString('Showing 2 of 3 fields', $tableOutput);
         $this->assertStringContainsString('Showing 2 of 3 values', $tableOutput);
