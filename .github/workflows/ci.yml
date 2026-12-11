@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: PHP ${{ matrix.php }} · Laravel ${{ matrix.laravel }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: '8.3'
+            laravel: '10'
+            testbench: '^8.0'
+            phpunit: '^10.5'
+          - php: '8.3'
+            laravel: '11'
+            testbench: '^9.0'
+            phpunit: '^10.5'
+          - php: '8.3'
+            laravel: '12'
+            testbench: '^10.0'
+            phpunit: '^11.5'
+          - php: '8.3'
+            laravel: '13'
+            testbench: '^11.0'
+            phpunit: '^12.5'
+          - php: '8.4'
+            laravel: '13'
+            testbench: '^11.0'
+            phpunit: '^12.5'
+          - php: '8.5'
+            laravel: '13'
+            testbench: '^11.0'
+            phpunit: '^12.5'
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+
+      - name: Allow end-of-life framework versions for compatibility tests
+        if: matrix.laravel == '10' || matrix.laravel == '11'
+        run: composer config --global audit.block-insecure false
+
+      - name: Install dependencies
+        run: >-
+          composer update --no-interaction --prefer-dist
+          --with orchestra/testbench:${{ matrix.testbench }}
+          --with phpunit/phpunit:${{ matrix.phpunit }}
+
+      - name: Validate Composer metadata
+        run: composer validate --no-check-publish
+
+      - name: Run test suite
+        run: composer test

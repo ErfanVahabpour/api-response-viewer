@@ -1,0 +1,67 @@
+{
+    "name": "erfanvahabpour/api-response-viewer",
+    "description": "A Laravel package for readable HTML API responses with automatic JSON content negotiation.",
+    "type": "library",
+    "license": "BSD-4-Clause",
+    "keywords": [
+        "laravel",
+        "api-response",
+        "content-negotiation",
+        "html-response",
+        "json",
+        "developer-tools"
+    ],
+    "authors": [
+        {
+            "name": "Erfan Vahabpour",
+            "email": "erfanvahabpour@yahoo.com",
+            "homepage": "https://erfanvahabpour.ir/",
+            "role": "Developer"
+        }
+    ],
+    "homepage": "https://github.com/ErfanVahabpour/api-response-viewer",
+    "support": {
+        "email": "info@efive.net",
+        "docs": "https://github.com/ErfanVahabpour/api-response-viewer#readme",
+        "issues": "https://github.com/ErfanVahabpour/api-response-viewer/issues"
+    },
+    "funding": [
+        {
+            "type": "aqayepardakht",
+            "url": "https://aqayepardakht.ir/efive"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/http": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/pagination": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/support": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/view": "^10.0|^11.0|^12.0|^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^8.0|^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^10.5|^11.5|^12.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "EFive\\ApiResponseViewer\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "EFive\\ApiResponseViewer\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "@php vendor/bin/phpunit"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "EFive\\ApiResponseViewer\\ApiResponseViewerServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
