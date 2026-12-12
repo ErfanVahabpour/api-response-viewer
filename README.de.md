@@ -33,7 +33,7 @@
 
 ## Projektstatus
 
-Das Paket wird aktiv entwickelt und hat noch keine stabile Erstveröffentlichung. Die öffentliche API kann sich vor Version 1.0 noch ändern.
+Die erste öffentliche Vorabversion `0.1.0` ist verfügbar. Das Paket wird weiterentwickelt; die öffentliche API kann sich vor Version 1.0 noch ändern.
 
 ## Funktionen
 

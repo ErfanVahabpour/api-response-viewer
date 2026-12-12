@@ -33,7 +33,7 @@
 
 ## Project status
 
-This package is in active development and has not reached its first stable release. Its public API may change before version 1.0.
+The first public pre-1.0 release is available as `0.1.0`. The package remains in active development, and its public API may change before version 1.0.
 
 ## Features
 

@@ -2,7 +2,11 @@
 
 Notable changes to this package are documented here.
 
-## Unreleased
+## [Unreleased]
+
+## [0.1.0] - 2026-12-12
+
+- Publish the first public pre-1.0 release.
 
 - Support Laravel 10 through 13 with a matching Testbench and PHPUnit CI matrix.
 - Negotiate weighted and wildcard `Accept` headers using Laravel's content negotiation.
